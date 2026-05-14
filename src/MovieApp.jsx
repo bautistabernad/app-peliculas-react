@@ -1,4 +1,4 @@
-
+import { useState } from 'react'
 import './MovieApp.css'
 
 export const MovieApp = () => {
@@ -21,7 +21,7 @@ export const MovieApp = () => {
     const fetchMovie = async() =>{
         try{
             const response = await fetch(`${urlBase}?query=${search}&api_key=${API_KEY}`)
-            const data = await response.jason()
+            const data = await response.json()
             setMovieList(data.results)
             console.log(data.results)
         }catch(error){
